@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+aiosqlite
+greenlet
+pydantic-ai-slim[mcp,google]
+mcp[cli]
+python-dotenv
+httpx
