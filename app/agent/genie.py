@@ -2,6 +2,7 @@ import json
 import os
 from typing import AsyncGenerator
 from pydantic_ai import Agent, AgentRunResultEvent
+from fastmcp.client.transports import StreamableHttpTransport
 from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.models.google import GoogleModel; from pydantic_ai.models.fallback import FallbackModel
 from pydantic_ai.messages import (
@@ -41,8 +42,10 @@ def build_genie_agent(raw_token: str, user: AuthenticatedUser) -> Agent:
     model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     mcp_server = MCPToolset(
-        mcp_url,
-        headers={"Authorization": f"Bearer {raw_token}"},
+        StreamableHttpTransport(
+            url=str(mcp_url).strip(),
+            headers={"Authorization": f"Bearer {raw_token}"},
+        )
     )
 
     profile_context = (
